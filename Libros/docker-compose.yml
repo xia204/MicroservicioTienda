@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: tienda_postgres
+    environment:
+      POSTGRES_DB: tienda_libros
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpass123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
